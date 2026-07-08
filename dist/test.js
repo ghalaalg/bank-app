@@ -1,0 +1,31 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const bank_1 = __importDefault(require("./bank"));
+const branch_1 = __importDefault(require("./branch"));
+const customer_1 = __importDefault(require("./customer"));
+const arizonaBank = new bank_1.default("Arizona");
+const westBranch = new branch_1.default("West Branch");
+const sunBranch = new branch_1.default("Sun Branch");
+const customer1 = new customer_1.default("John", "1");
+const customer2 = new customer_1.default("Anna", "2");
+const customer3 = new customer_1.default("John", "3");
+console.log(arizonaBank.addBranch(westBranch));
+console.log(arizonaBank.addBranch(sunBranch));
+console.log(arizonaBank.addBranch(westBranch));
+console.log(arizonaBank.findBranchByName("bank"));
+console.log("testfindbranchbyname", arizonaBank.findBranchByName("sun"));
+console.log(arizonaBank.addCustomer(westBranch, customer1));
+console.log(arizonaBank.addCustomer(westBranch, customer3));
+console.log(arizonaBank.addCustomer(sunBranch, customer1));
+console.log(arizonaBank.addCustomer(sunBranch, customer2));
+console.log(arizonaBank.addCustomerTransaction(westBranch, customer1.getId(), 3000));
+console.log(arizonaBank.addCustomerTransaction(westBranch, customer1.getId(), 2000));
+console.log(arizonaBank.addCustomerTransaction(westBranch, customer2.getId(), 3000));
+customer1.addTransaction(-1000);
+console.log(customer1.getBalance());
+arizonaBank.listCustomers(westBranch, true);
+arizonaBank.listCustomers(sunBranch, true);
+//# sourceMappingURL=test.js.map
