@@ -30,13 +30,14 @@ class Branch {
 
     addCustomerTransaction(customerId: string, amount: number): boolean {
         const customer = this.customers.find((existingCustomer) => existingCustomer.getId() === customerId);
-
         if (!customer){
             return false;
         }
-
         return customer.addTransaction(amount);
     }
-}
 
+    getTotalBalance(): number {
+        return this.customers.reduce((total, customer) => total + customer.getBalance(), 0);
+    }
+}
 export default Branch;
